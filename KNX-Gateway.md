@@ -52,6 +52,7 @@ The gateway reflects the building’s structure inside the URLs generated for in
 
 The first step would be to discover device or more specifically the endpoint to interact with. To do so, you can perform HTTP/CoAP GET on parts of the building’s hierarchical structure. The gateway will respond with a JSON structured data informing about all the child nodes, e.g. calling http://2emeetage.leso.epfl.ch:8080.
 The resulting data is of following type:
+
 `{"isGroup":false,"name":"bureau201","url":"bureau201.2emeetage.leso.epfl.ch"}`
 * isGroup indicates if the child is a group containing datapoints or a sub-location.
 * name is the name of the child location
@@ -59,6 +60,7 @@ The resulting data is of following type:
 
 Once a group is found, you can ask about the datapoints it contains by following its URL, e.g. http://luminosite205est.bureau205.2emeetage.leso.epfl.ch:8080/*.
 The resulting data is of following type:
+
 `{"datapoint_info":"2-byte unsigned value","datapoint_type":"DPT_Value_2_Ucount","description":"pulses","bits_size":16,"datapoint_number":"7.001","url":"luminosite205est.bureau205.2emeetage.leso.epfl.ch/dpt_value_2_ucount"}`
 * datapoint_info  is the full name of the datapoint
 * datapoint_type is the given name of the datapoint
