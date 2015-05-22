@@ -18,9 +18,29 @@ Offers access to the functionalities of KNX field devices. For this purpose, a K
 This module is comparable to the KNXLibrary, but offers access to the EnOcean radio network. It implements methods to build and parse/decode EnOcean telegrams according to the EEP (EnOcean Equipment Profile). In order to have access to the radio network, an USB dongle has to be plugged into the gateway. The EnOcean USB 300 is recommended. As the dongle is recognized as a serial port, the library makes use of RXTX to have access to the port.
 
 ### ga-web
-Main application containing the restful apis for the interaction with the devices functionalities and the configuration GUIs
+It is the main application containing the RESTful APIs implementing the interactions with the devices functionalities and the configuration GUIs. It makes use of the functionalities offered by the other modules.
 
 ### externalResources
-SQL and Calimero library
+Contains the SQL dumps to create the KNX and EnOcean associated databases. MySQL is recommended. It also contains the Calimero library JAR not accessible through Maven.
 
 ## The WEB-INF/web.xml Configuration
+Due to architectural decisions (not necessarily the best ones), the Web application can only run one gateway at a time (should be modified to run both). The servlet (KNX or EnOcean) that will be executed by the Web server has to be configured in the `target/root/WEB-INF/web.xml` configuration file before compiling the ga-web project using Maven.
+
+Several configuration values have to be changed in order to select the gateway that will be executed. Here are listed the possible values.
+
+### Parameters for KNX
+```
+<listener>
+    <listener-class>ch.eiafr.web.KNXStartListener</listener-class>
+</listener>
+
+<servlet>
+    <servlet-name>GatewayServlet</servlet-name>
+    <servlet-class>ch.eiafr.web.knx.KNXServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>staticAssets</servlet-name>
+    <url-pattern>/knx/*</url-pattern>
+</servlet-mapping>
+```
