@@ -15,10 +15,10 @@ It is the implementation of the CoAP server basing on the JCoAP library. It was 
 Offers access to the functionalities of KNX field devices. For this purpose, a KNXnet/IP bridge is required. This module bases on the Calimero library modeling KNX datapoints. Calimero implements the KNXnet/IP protocol and formats the telegrams according to the datapoint type.
 
 ### EOLibrary
-USB dongle like the EnOcean USB 300
+This module is comparable to the KNXLibrary, but offers access to the EnOcean radio network. It implements methods to build and parse/decode EnOcean telegrams according to the EEP (EnOcean Equipment Profile). In order to have access to the radio network, an USB dongle has to be plugged into the gateway. The EnOcean USB 300 is recommended. As the dongle is recognized as a serial port, the library makes use of RXTX to have access to the port.
 
 ### ga-web
-Main application containing the resful apis for the interaction with the devices functionalities and the configuration GUIs
+Main application containing the restful apis for the interaction with the devices functionalities and the configuration GUIs
 
 ### externalResources
 SQL and Calimero library
