@@ -21,7 +21,7 @@ This module is comparable to the KNXLibrary, but offers access to the EnOcean ra
 It is the main application containing the RESTful APIs implementing the interactions with the devices functionalities and the configuration GUIs. It makes use of the functionalities offered by the other modules.
 
 ### externalResources
-Contains the SQL dumps to create the KNX and EnOcean associated databases. MySQL is recommended. It also contains the Calimero library JAR not accessible through Maven.
+Contains the SQL dumps to create the KNX and EnOcean associated databases. MySQL is recommended. It also contains the Calimero library JAR not accessible through Maven. Calimero has to be added in the local Maven repository with the `mvn install:install-file` command.
 
 ## The WEB-INF/web.xml Configuration
 Due to architectural decisions (not necessarily the best ones), the Web application can only run one gateway at a time (should be modified to run both). The servlet (KNX or EnOcean) that will be executed by the Web server has to be configured in the `target/root/WEB-INF/web.xml` configuration file before compiling the ga-web project using Maven.
