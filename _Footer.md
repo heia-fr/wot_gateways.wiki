@@ -1,2 +1,1 @@
-Haute Ecole d'Ingénierie et d'Architecture Fribourg
-http://www.heia-fr.ch
+Haute Ecole d'Ingénierie et d'Architecture Fribourg - Gérôme Bovet - http://www.heia-fr.ch
