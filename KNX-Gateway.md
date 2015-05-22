@@ -73,5 +73,27 @@ The resulting data is of following type:
 Once you have discovered a datapoint you are interested in, you can retrieve the actual value or change its state. This is achieved by calling the URL that was indicated previously, e.g. http://luminosite205est.bureau205.2emeetage.leso.epfl.ch:8080/dpt_value_2_ucount. If you want to read the actual value, you will have to perform a HTTP/CoAP GET. To change a state (actuate), you will send a HTTP/CoAP PUT request containing the new state inside the payload.
 
 ### Notifications
+If you want to be notified as soon as a value of a datapoint changes, you can ask the gateway to act this way. This is achieved by registering yourself on the datapoint you want to watch. The keywords register and unregister placed after the name of the datapoint are used for this purpose. When registering or unregistering, you have to put your callback URL inside the payload. This is an example of an URL for registration (only HTTP POST requests) http://luminosite205est.bureau205.2emeetage.leso.epfl.ch:8080/dpt_value_2_ucount/register.
+
+The gateway also supports CoAP observation to watch datapoints.
 
 ### Storage
+By default the gateway will store no data. In order for it to act as logger, it is necessary to announce storage needs. This is achieved by sending an HTTP PUT request to the storage sub-resource of a datapoint, e.g. http://luminosite205est.bureau205.2emeetage.leso.epfl.ch:8080/dpt_value_2_ucount/storage.
+The number of days data should be stored has to be indicated inside the payload data. Additionally, the request must contain a HTTP/CoAP header called Referer where you have to put an ID of your choice. This ID will be used when removing the storage with an HTTP/CoAP DELETE request also containing the Referer header.
+ 
+Once you have announced your storage needs, you are now able to retrieve stored data. There are two different ways for it. The first one is by specifying the numbers of days one wants to go back in the past, e.g. HTTP/CoAP GET to http://luminosite205est.bureau205.2emeetage.leso.epfl.ch:8080/dpt_value_2_ucount/storage?days=X.
+The second way is by specifying an interval with a start and an end date in format yyyy-MM-dd, e.g. HTTP/CoAP GET to http://luminosite205est.bureau205.2emeetage.leso.epfl.ch:8080/dpt_value_2_ucount/storage?from=X&to=Y.
+The returned JSON data is of following format:
+```
+{
+“storage”:[
+{”value”:”on”,
+”timestamp”:”2013-01-10 08:12:34”},
+{”value”:”off”,
+”timestamp”:”2013-01-10 09:05:57”},
+{”value”:”on”,
+”timestamp”:”2013-01-10 13:40:03”},
+{”value”:”off”,
+”timestamp”:”2013-01-10 17:33:11”}]
+}
+```
