@@ -31,4 +31,4 @@ In the case of EnOcean, RXTX is necessary to have access to the serial port of t
 Finally, add the user Jetty to the Dialout group to have access to the serial port `sudo usermod -a -G dialout jetty`, and edit the `/etc/sudoers` adding the line `jetty ALL= NOPASSWD: ALL`.
 
 ## Application Deployment
-To deploy the gateway instance, copy your root.war file that was compiled by Maven in the `/usr/share/jetty/webapps/` directory.
+To deploy the gateway instance, copy your root.war file that was compiled by Maven (`mvn clean install`) in the `/usr/share/jetty/webapps/` directory.
