@@ -44,3 +44,20 @@ Several configuration values have to be changed in order to select the gateway t
     <url-pattern>/knx/*</url-pattern>
 </servlet-mapping>
 ```
+
+### Parameters for EnOcean
+```
+<listener>
+    <listener-class>ch.eiafr.web.EnOceanStartListener</listener-class>
+</listener>
+
+<servlet>
+    <servlet-name>GatewayServlet</servlet-name>
+    <servlet-class>ch.eiafr.web.enocean.EnOceanServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>staticAssets</servlet-name>
+    <url-pattern>/enocean/*</url-pattern>
+</servlet-mapping>
+```
