@@ -42,3 +42,15 @@ You then have to put some information necessary for proper working of the gatewa
 * The DNS configuration requires the IP address of the DNS server used and also the main zone of this server
 * Check data storage if you want to offer the possibility to clients for saving data onto the gateway. A login to the local database must be provided.
 * You can load a knxproj or a XML file onto the gateway. We suggest loading a XML file in order to avoid long processing of the knxproj file. After the XML being loaded, it can take a few minutes until the gateway is fully operable.
+
+## Usage
+The gateway offers RESTful APIs (Web services) for manipulating KNX devices or data, considered as resources. Every interaction is done via a HTTP or CoAP request so that the gateway is platform and language independent, meaning you can interact from Java, .net, JavaScript, C/C++ or any other language able to perform these kinds of requests.
+It is also possible to use the gateway by installing a REST plugin for your browser, like the RESTClient for Firefox.
+
+### Discovery
+
+### Interactions
+
+### Notifications
+
+### Storage
