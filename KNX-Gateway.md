@@ -1,9 +1,32 @@
 # KNX Gateway
 
-## Before deployment
-
 ## Configuration
 We here outline the different steps necessary before the KNX gateway can be used.
+
+### Application configuration file
+Before compiling and deploying the application, several properties can be configured in the `/src/main/resources/knx.properties` file of the ga-web project. First, we suggest to replace the default password. Then, if storage is active, you will need to set up a database instance where the historical data will be stored (SQL is furnished in the externalResources directory). The (Web GUI) parameters can for their part be configured through the gateway's Web GUI. Finally, the `datapointFilePath` property points to a folder where the (generated or loaded) XML datapoint file will be placed.
+```
+password=knxwot
+
+# Database parameters
+db.url=jdbc:mysql://localhost/KNXGateway
+db.user=root
+db.password=greenpc
+
+#DNS Parameters (Web GUI)
+dns.ip=192.168.1.31
+dns.zone=epfl.ch
+
+#KNX Parameters (Web GUI)
+knx.ip=192.168.1.33
+knx.addr=0.0.0
+
+#Enable local historical storage (Web GUI)
+storage=true
+
+datapointFilePath=/home
+maxCharsLogRead=5000
+```
 
 ### Generating the datapoint file
 The first step is to generate the XML file containing all the datapoints descriptions of the KNX network. We assume that you are in possession of the knxproj export archive of the ETS 4 software.
@@ -11,7 +34,7 @@ The first step is to generate the XML file containing all the datapoints descrip
 Launch the DatapointGenerator.jar Java executable (provided in the externalResources directory) on your local machine. Then select the knxproj archive on your computer and also the output folder where the datapoints.xml file will be written, as visible in the **figure** below. When this is done, press the Generate button.
 
 ### Configure the gateway
-Once the XML file generated, you can upload it on the gateway. This is done by accessing the Web interface located on the Raspberry Pi with following URL: http://<IP>:8080/knx/index.html where <IP> represents the IP of the Raspberry Pi (**figure** below). Log into the application with the password defined in the knx.properties file (default knxwot).
+Once the XML file generated, you can upload it on the gateway. This is done by accessing the Web interface located on the gateway with following URL: http://<IP>:8080/knx/index.html where <IP> represents the IP your gateway device (**figure** below). Log into the application with the password defined in the knx.properties file (default knxwot).
 
 You then have to put some information necessary for proper working of the gateway as shown in the **figure** below:
 * The first one is to indicate the IP of the KNX IP Gateway. You can either select discovered gateways from the list or put manually an IP address.
