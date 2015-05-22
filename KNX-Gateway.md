@@ -69,8 +69,8 @@ The resulting data is of following type:
 * datapoint_number is the number according to the KNX specification
 * url is a link for interacting with the datapoint
 
-
 ### Interactions
+Once you have discovered a datapoint you are interested in, you can retrieve the actual value or change its state. This is achieved by calling the URL that was indicated previously, e.g. http://luminosite205est.bureau205.2emeetage.leso.epfl.ch:8080/dpt_value_2_ucount. If you want to read the actual value, you will have to perform a HTTP/CoAP GET. To change a state (actuate), you will send a HTTP/CoAP PUT request containing the new state inside the payload.
 
 ### Notifications
 
