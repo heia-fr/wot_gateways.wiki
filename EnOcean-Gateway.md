@@ -112,4 +112,12 @@ Package ch.eiafr.web.enocean:
 
 
 Package ch.eiafr.web.knx.admin (related HTML pages are placed in src/main/webapp/knx):
-* **AdminServlet** - It exposes the RESTful API used by the HTML pages to configure the gateway. It implements the 
+* **RestInterface** - It exposes the RESTful API used by the HTML pages to configure the gateway. This interface relies on the Jersey library to define the resources.
+* **EnOceanConfig** - Allows to retrieve and update the properties set in the configuration file enocean.properties.
+* **Data** - Bean containing the actual value of a measure.
+* **Group** - Bean containing the information of group.
+* **Location** - Bean containing all the related data for a location in the building.
+* **Manufacturer** - Bean containing the information of a device manufacturer.
+* **Measure** - Bean containing all the data related to a measure (EEP, unit, etc.).
+* **Sensor** - Bean describing a sensor (all its related data).
+* **User** - Bean containing the information of an user.
