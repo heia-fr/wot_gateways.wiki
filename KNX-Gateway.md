@@ -101,10 +101,18 @@ The returned JSON data is of following format:
 We here describe the purpose of the various classes in the ga-web project.
 
 Package ch.eiafr.web.knx:
-* **KNXServlet** - Is the Web entry point of the gateway. It implements the do*() methods of the Servlet interface.
+* **KNXServlet** - Is the Web entry point of the gateway. It implements the do*() methods of the Servlet interface. It exposes this way the RESTful API.
 * **TypeRequest** - Enumeration listing the possible types of requests. Means what the client wants to perform.
 * **KNXRequest** - Parses the request HTTP request in order to determine what type of action should be performed.
 * **KNXRegisters** - Manages the various observers that register or unregister on a resource.
 * **KNXObserver** - Watches the various resources and notifies observers in the case of a change.
 * **KNXStorage** - Offers various functionalities to access the database.
 * **StorageData** - Bean to represent an historical value, containing the value and the timestamp.
+
+Package ch.eiafr.web.knx.admin (related HTML pages are placed in src/main/webapp/knx):
+* **AdminServlet** - It exposes the RESTful API used by the HTML pages to configure the gateway. It implements the do*() methods of the Servlet interface.
+* **TypeRequest** -  Enumeration listing the possible types of requests. Means what the client wants to perform.
+* **Datapoint** - Bean to represent a KNX datapoint.
+* **Subscriber** - Bean to represent a registered observer.
+* **KNXConfig** - Allows to retrieve and update the properties set in the configuration file knx.properties.
+* **KNXFileWorker** - Receives as input the ETS archive file and processes it along with the XSL stylesheet to get the XML.
