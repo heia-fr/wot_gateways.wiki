@@ -99,3 +99,12 @@ The returned JSON data is of following format:
 ```
 ## Classes
 We here describe the purpose of the various classes in the ga-web project.
+
+Package ch.eiafr.web.knx:
+* **KNXServlet** - Is the Web entry point of the gateway. It implements the do*() methods of the Servlet interface.
+* **TypeRequest** - Enumeration listing the possible types of requests. Means what the client wants to perform.
+* **KNXRequest** - Parses the request HTTP request in order to determine what type of action should be performed.
+* **KNXRegisters** - Manages the various observers that register or unregister on a resource.
+* **KNXObserver** - Watches the various resources and notifies observers in the case of a change.
+* **KNXStorage** - Offers various functionalities to access the database.
+* **StorageData** - Bean to represent an historical value, containing the value and the timestamp.
