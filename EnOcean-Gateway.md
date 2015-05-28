@@ -32,8 +32,8 @@ Note that for the methods 1 and two, you will need to know the ID (physical addr
 
 Each device has to be localized indoor by indicating in which room it is placed. You need to define the structure of the building during the creation of the device if not already done (figure ??).
 
-
 #### Data visualization
+The application allows to visualize historical data with charts. You can either select a single device or an entire group for visualization. Once you have specified the date interval of your choice, the application will render the a chart for each EEP. EEPs of the same type (even from different devices) will be shown on the same chart for comparison purposes.
 
 #### User management
 
