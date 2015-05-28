@@ -19,7 +19,13 @@ eepFile=/usr/share/jetty/webapps/eep2.5.xml
 ```
 
 ### Configure the gateway
-The gateway can be configured through the Web GUI accessible 
+The gateway can be configured through the Web GUI accessible with following URL: http://:8080/enocean/index.html where represents the IP your gateway device. The default account is admin/admin. It is recommended to change the  default password. The Web interface is decomposed in three sections.
+
+#### Default properties and groups
+
+#### Data visualization
+
+#### User management
 
 ## Usage
 The gateway offers RESTful APIs (Web services) for manipulating KNX devices or data, considered as resources. Every interaction is done via a HTTP or CoAP request so that the gateway is platform and language independent, meaning you can interact from Java, .net, JavaScript, C/C++ or any other language able to perform these kinds of requests.
