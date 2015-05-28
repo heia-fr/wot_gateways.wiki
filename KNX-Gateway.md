@@ -97,3 +97,5 @@ The returned JSON data is of following format:
 ”timestamp”:”2013-01-10 17:33:11”}]
 }
 ```
+## Classes
+We here describe the purpose of the various classes in the ga-web project.
