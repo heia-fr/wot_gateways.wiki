@@ -10,7 +10,7 @@ db.url=jdbc:mysql://localhost/enocean?autoreconnect=true
 db.user=root
 db.password=greenpc
 
-#DNS Parameters
+#DNS Parameters (Web GUI)
 dns.ip=192.168.1.34
 dns.zone=eia-fr.ch
 
@@ -22,6 +22,16 @@ eepFile=/usr/share/jetty/webapps/eep2.5.xml
 The gateway can be configured through the Web GUI accessible with following URL: http://:8080/enocean/index.html where represents the IP your gateway device. The default account is admin/admin. It is recommended to change the  default password. The Web interface is decomposed in three sections.
 
 #### Default properties and groups
+This first section allows to configure the DNS properties. More useful, EnOcean devices can be managed (add, update and delete). Contrarily to KNX, EnOcean is not configured by a professional tool but through the pairing of devices. This means that no central knowledge of the network configuration is available. To overcome this limitation, users have to manually configure the devices that should be accessible through the gateway. For this purpose, they first have to create groups, that are logical entities grouping devices of the same type or sharing the same location.
+
+Once groups are defined, you create new devices or modify/delete existing ones (figure ??). Several ways are offered to create new ones:
+1. Copy an existing one
+2. Fill all the information manually
+3. Discover available devices (send a learn telegram on the device)
+Note that for the methods 1 and two, you will need to know the ID (physical address) of the device, as well as the EEP number. According to the EEP number, the application will list the functionalities offered by the device. You can then select which ones have to be offered as RESTful API by the gateway.
+
+Each device has to be localized indoor by indicating in which room it is placed. You need to define the structure of the building during the creation of the device if not already done (figure ??).
+
 
 #### Data visualization
 
